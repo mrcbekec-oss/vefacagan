@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HepsiBirArada - Süper Uygulama Merkezi</title>
+  <meta name="description" content="YouTube, Instagram, WhatsApp ve tüm favori uygulamalarınıza tek bir yerden ulaşın!">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome İkonları -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Arka Plan Efekti -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="app-container">
+    <!-- Üst Bar / Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fa-solid fa-cube"></i>
+          </div>
+          <div class="brand-text">
+            <h1>OmniHub</h1>
+            <span class="status-dot"></span> Canlı Portal
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="addAppBtn" class="btn-icon" title="Yeni Uygulama Ekle">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <button id="themeToggleBtn" class="btn-icon" title="Tema Değiştir">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Karşılama ve Saat -->
+      <div class="welcome-box">
+        <div class="greeting-content">
+          <h2 id="greetingText">Merhaba, Hoş Geldiniz 👋</h2>
+          <p id="clockDate">--:-- | Güncelleniyor...</p>
+        </div>
+      </div>
+
+      <!-- Arama ve Hızlı Arama Seçenekleri -->
+      <div class="search-section">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Uygulama ara veya web'de keşfet..." autocomplete="off">
+          <button id="clearSearchBtn" class="clear-btn" style="display: none;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="quick-engines">
+          <button class="engine-tag" data-engine="google">
+            <i class="fa-brands fa-google"></i> Google'da Ara
+          </button>
+          <button class="engine-tag" data-engine="youtube">
+            <i class="fa-brands fa-youtube"></i> YouTube'da Ara
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kategori Filtreleri -->
+    <nav class="category-nav">
+      <div class="nav-scroll">
+        <button class="cat-pill active" data-category="all">
+          <i class="fa-solid fa-border-all"></i> Tümü
+        </button>
+        <button class="cat-pill" data-category="social">
+          <i class="fa-solid fa-hashtag"></i> Sosyal Medya
+        </button>
+        <button class="cat-pill" data-category="chat">
+          <i class="fa-solid fa-comments"></i> Mesajlaşma
+        </button>
+        <button class="cat-pill" data-category="media">
+          <i class="fa-solid fa-play"></i> Video & Müzik
+        </button>
+        <button class="cat-pill" data-category="tools">
+          <i class="fa-solid fa-wrench"></i> Araçlar
+        </button>
+        <button class="cat-pill" data-category="custom">
+          <i class="fa-solid fa-star"></i> Eklediklerim
+        </button>
+      </div>
+    </nav>
+
+    <!-- Ana Uygulama Izgarası -->
+    <main class="main-content">
+      <div class="section-header">
+        <h3 id="sectionTitle">Tüm Uygulamalar</h3>
+        <span id="appCount" class="badge">0 Uygulama</span>
+      </div>
+
+      <div class="app-grid" id="appGrid">
+        <!-- Javascript dinamik olarak dolduracak -->
+      </div>
+    </main>
+
+    <!-- Alt Bilgi / PWA Yükleme İpucu -->
+    <footer class="app-footer">
+      <div class="pwa-hint">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>Telefonunuzda <strong>"Ana Ekrana Ekle"</strong> yaparak tam ekran uygulama olarak kullanabilirsiniz!</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Yeni Uygulama Ekleme Modalı -->
+  <div class="modal" id="addModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-plus-circle"></i> Yeni Uygulama Ekle</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="addAppForm" class="modal-body">
+        <div class="form-group">
+          <label for="appName">Uygulama Adı</label>
+          <input type="text" id="appName" placeholder="Örn: Twitter, Trendyol..." required>
+        </div>
+        <div class="form-group">
+          <label for="appUrl">Web Sitesi Adresi (URL)</label>
+          <input type="url" id="appUrl" placeholder="https://..." required>
+        </div>
+        <div class="form-group">
+          <label for="appCategory">Kategori</label>
+          <select id="appCategory">
+            <option value="custom">Eklediklerim (Özel)</option>
+            <option value="social">Sosyal Medya</option>
+            <option value="chat">Mesajlaşma</option>
+            <option value="media">Video & Müzik</option>
+            <option value="tools">Araçlar & Diğer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="appIcon">İkon (FontAwesome sınıfı veya Emoji)</label>
+          <input type="text" id="appIcon" placeholder="Örn: fa-globe veya 🚀" value="fa-globe">
+          <small>FontAwesome (örn: fa-brands fa-x-twitter) veya direkt emoji girebilirsiniz.</small>
+        </div>
+        <div class="form-group">
+          <label for="appColor">Renk Teması</label>
+          <div class="color-picker-row">
+            <input type="color" id="appColor" value="#3b82f6">
+            <span>Uygulama simgesi arka plan rengi</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Vazgeç</button>
+          <button type="submit" class="btn btn-primary">Kaydet ve Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- YouTube Gömülü Oynatıcı Modalı -->
+  <div class="modal" id="youtubeModal">
+    <div class="modal-overlay" id="ytOverlay"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube Video Oynatıcı</h3>
+        <button class="modal-close" id="closeYtBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="yt-search-bar">
+          <input type="text" id="ytSearchInput" placeholder="Video veya şarkı adı girin...">
+          <button id="ytSearchSubmit" class="btn btn-danger"><i class="fa-solid fa-magnifying-glass"></i> Ara</button>
+        </div>
+        <div class="yt-player-container">
+          <iframe id="ytIframe" src="" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <div class="yt-footer-links">
+          <a href="https://www.youtube.com" target="_blank" class="btn btn-sm btn-outline">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> YouTube Web Sitesini Tam Ekran Aç
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
